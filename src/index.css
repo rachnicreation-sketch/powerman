@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Powerman & Sitman — Editorial industrial design system */
+@layer base {
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 215 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 40% 10%;
+
+    --primary: 18 95% 54%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 25 100% 60%;
+
+    --secondary: 215 50% 12%;
+    --secondary-foreground: 30 20% 97%;
+
+    --muted: 30 15% 92%;
+    --muted-foreground: 215 15% 40%;
+
+    --accent: 195 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 18 95% 54%;
+
+    --ink: 215 50% 8%;
+    --ink-foreground: 30 20% 97%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(215 50% 8% / 0.85), hsl(215 60% 12% / 0.7));
+    --gradient-orange: linear-gradient(135deg, hsl(18 95% 54%), hsl(25 100% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(215 50% 8%), hsl(215 50% 12%));
+
+    --shadow-elegant: 0 20px 60px -20px hsl(215 50% 8% / 0.25);
+    --shadow-orange: 0 20px 50px -15px hsl(18 95% 54% / 0.4);
+    --shadow-soft: 0 4px 20px -4px hsl(215 50% 8% / 0.08);
+
+    --radius: 0.25rem;
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 215 50% 6%;
+    --foreground: 30 20% 95%;
+    --card: 215 50% 9%;
+    --card-foreground: 30 20% 95%;
+    --popover: 215 50% 9%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 18 95% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 40% 15%;
+    --secondary-foreground: 30 20% 95%;
+    --muted: 215 40% 12%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 195 70% 50%;
+    --accent-foreground: 0 0% 100%;
+    --border: 215 40% 18%;
+    --input: 215 40% 18%;
+    --ring: 18 95% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-gradient-orange { background: var(--gradient-orange); }
+  .bg-gradient-dark { background: var(--gradient-dark); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-orange { box-shadow: var(--shadow-orange); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

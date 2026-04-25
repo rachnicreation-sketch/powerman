@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /powerman/
+  
+  # Ignore requests already pointing to dist
+  RewriteRule ^dist/ - [L]
+
+  # Redirect all existing files or directories in dist/ to be served directly
+  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 -f [OR]
+  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 -d
+  RewriteRule ^(.*)$ dist/$1 [L]
+
+  # If not found, serve dist/index.html (for React Router)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . dist/index.html [L]
+</IfModule>
