@@ -2,8 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import logoImg from "@/assets/logo.png";
-import logo2Img from "@/assets/logo2.png";
+import { useAdminData } from "@/hooks/useAdminData";
 
 const links = [
   { href: "/", label: "Accueil" },
@@ -22,7 +21,7 @@ export const SiteHeader = () => {
       <div className="container flex h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group shrink-0">
           <img 
-            src={logoImg} 
+            src="/powerman/assets/img/powerman.png" 
             alt="Powerman Congo Logo" 
             className="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-smooth"
           />
@@ -45,7 +44,7 @@ export const SiteHeader = () => {
             </Link>
           </Button>
           <img 
-            src={logo2Img} 
+            src="/powerman/assets/img/sitman.png" 
             alt="Sitman Congo Logo" 
             className="h-10 sm:h-12 w-auto object-contain bg-white/10 px-2 py-1 rounded-sm border border-border ml-2"
           />
@@ -54,7 +53,7 @@ export const SiteHeader = () => {
         {/* Mobile controls */}
         <div className="flex lg:hidden items-center gap-4">
           <img 
-            src={logo2Img} 
+            src="/powerman/assets/img/sitman.png" 
             alt="Sitman Congo Logo" 
             className="h-8 w-auto object-contain bg-white/10 px-1 py-1 rounded-sm border border-border"
           />

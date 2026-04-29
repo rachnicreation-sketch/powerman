@@ -1,17 +1,38 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /powerman/
-  
-  # Ignore requests already pointing to dist
+
+  # Force the directory index to be the built file
+  DirectoryIndex dist/index.html
+
+  # Si la requête pointe déjà vers dist/, on laisse passer
   RewriteRule ^dist/ - [L]
 
-  # Redirect all existing files or directories in dist/ to be served directly
-  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 -f [OR]
-  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 -d
-  RewriteRule ^(.*)$ dist/$1 [L]
+  # Le répertoire racine renvoie vers dist/index.html
+  RewriteRule ^$ dist/index.html [L]
+  
+  # Si l'utilisateur demande explicitement index.html, on le force vers dist/index.html
+  RewriteRule ^index\.html$ dist/index.html [L]
 
-  # If not found, serve dist/index.html (for React Router)
+  # Si ce n'est ni un fichier ni un dossier existant à la racine,
+  # on cherche dans le dossier dist/
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . dist/index.html [L]
+  RewriteRule ^(.*)$ dist/$1 [L]
+
+  # Si la requête pointe vers un fichier de dist/ qui n'existe pas 
+  # (par ex. pour React Router), on renvoie dist/index.html
+  # MAIS pas pour les assets (js, css, images) pour éviter les erreurs MIME
+  RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)$
+  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 !-f
+  RewriteCond %{DOCUMENT_ROOT}/powerman/dist/$1 !-d
+  RewriteRule ^(.*)$ dist/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+  </FilesMatch>
 </IfModule>

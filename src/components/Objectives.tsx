@@ -1,9 +1,9 @@
-import { Ear, Award, Shield, TrendingUp } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const objectives = [
   {
-    icon: Ear,
     title: "ECOUTE",
+    img: "/powerman/assets/img/ecoute1.jpg",
     points: [
       "Assurer un contact régulier avec vos équipes techniques et commerciales.",
       "Déterminer ensemble vos besoins.",
@@ -12,8 +12,8 @@ const objectives = [
     note: "Ainsi nous apporterons un soin professionnel et particulier à l’ensemble de votre développement/projet.",
   },
   {
-    icon: Award,
     title: "COMPETENCE",
+    img: "/powerman/assets/img/competence1.jpg",
     points: [
       "Une expérience prouvée de plus de 40 ans.",
       "Une Connaissance du tissu économique local.",
@@ -22,8 +22,8 @@ const objectives = [
     note: "Nous sommes un levier de réussite à vos différents projets dans les domaines suivants: Industrie, BTP, OIL and Gas, Administration, Engineering ….",
   },
   {
-    icon: Shield,
     title: "PROFESSIONNALISME",
+    img: "/powerman/assets/img/disponibilite1.jpg",
     points: [
       "Un service fiable et de qualité.",
       "Le respect des engagements.",
@@ -32,8 +32,8 @@ const objectives = [
     note: "Nous proposons des solutions optimales d’exploitation, de gestion et de formation.",
   },
   {
-    icon: TrendingUp,
     title: "COMPETITIVITE",
+    img: "/powerman/assets/img/role2.jpg",
     points: [
       "Des équipes rigoureuses, réactives et formées.",
       "Des solutions informatiques performantes.",
@@ -62,33 +62,30 @@ export const Objectives = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-px bg-ink-foreground/10">
-          {objectives.map((o, i) => {
-            const Icon = o.icon;
-            return (
-              <div key={o.title} className="bg-ink p-8 lg:p-12 group hover:bg-secondary transition-smooth">
-                <div className="flex items-start justify-between mb-8">
-                  <div className="h-14 w-14 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-smooth">
-                    <Icon className="h-6 w-6 text-primary group-hover:text-primary-foreground transition-smooth" />
-                  </div>
-                  <span className="font-display text-5xl font-bold text-ink-foreground/10 group-hover:text-primary/40 transition-smooth">
-                    0{i + 1}
-                  </span>
+          {objectives.map((o, i) => (
+            <div key={o.title} className="bg-ink p-8 lg:p-12 group hover:bg-secondary transition-smooth">
+              <div className="flex items-start justify-between mb-8">
+                <div className="h-24 w-32 rounded-sm overflow-hidden border border-primary/30">
+                  <img src={o.img} alt={o.title} className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                 </div>
-                <h3 className="font-display text-2xl lg:text-3xl font-bold mb-6">{o.title}</h3>
-                <ul className="space-y-3 mb-6">
-                  {o.points.map((p) => (
-                    <li key={p} className="flex gap-3 text-ink-foreground/80">
-                      <span className="text-primary mt-1.5 text-xs">●</span>
-                      <span className="text-sm leading-relaxed">{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-sm text-ink-foreground/60 italic border-t border-ink-foreground/10 pt-4">
-                  {o.note}
-                </p>
+                <span className="font-display text-5xl font-bold text-ink-foreground/10 group-hover:text-primary/40 transition-smooth">
+                  0{i + 1}
+                </span>
               </div>
-            );
-          })}
+              <h3 className="font-display text-2xl lg:text-3xl font-bold mb-6">{o.title}</h3>
+              <ul className="space-y-3 mb-6">
+                {o.points.map((p) => (
+                  <li key={p} className="flex gap-3 text-ink-foreground/80">
+                    <span className="text-primary mt-1.5 text-xs">●</span>
+                    <span className="text-sm leading-relaxed">{p}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-ink-foreground/60 italic border-t border-ink-foreground/10 pt-4">
+                {o.note}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

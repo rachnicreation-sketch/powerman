@@ -19,35 +19,27 @@ export const Partners = () => {
           </p>
         </div>
 
-      <div className="relative overflow-hidden min-h-[160px] flex items-center">
-        <div className="animate-marquee flex whitespace-nowrap gap-16 items-center">
-          {partnersData.map((partner) => (
-            <div
-              key={partner.id}
-              className="shrink-0 flex items-center justify-center px-12"
-            >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="h-20 lg:h-24 w-auto object-contain transition-all duration-500 hover:scale-110"
-              />
-            </div>
-          ))}
-          {/* Duplicate for seamless loop */}
-          {partnersData.map((partner) => (
-            <div
-              key={`${partner.id}-dup`}
-              className="shrink-0 flex items-center justify-center px-12"
-            >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="h-20 lg:h-24 w-auto object-contain transition-all duration-500 hover:scale-110"
-              />
-            </div>
-          ))}
+        <div className="relative overflow-hidden min-h-[160px] flex items-center">
+          <div className="animate-marquee flex whitespace-nowrap gap-16 items-center">
+            {/* Repeat the logos 6 times to ensure it fills any screen size for a perfect seamless infinite loop */}
+            {[...Array(6)].map((_, i) => (
+              <div key={`group-${i}`} className="flex gap-16 items-center">
+                {partnersData.slice(0, 4).map((partner) => (
+                  <div
+                    key={`${partner.id}-${i}`}
+                    className="shrink-0 flex items-center justify-center px-12"
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      className="h-20 lg:h-24 w-auto object-contain transition-all duration-500 hover:scale-110"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );

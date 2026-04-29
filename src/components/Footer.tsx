@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logoImg from "@/assets/logo.png";
+import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter, Instagram, ArrowUpRight } from "lucide-react";
 
 export const Footer = () => {
   const year = new Date().getFullYear();
@@ -11,7 +11,7 @@ export const Footer = () => {
             <Link to="/" className="flex items-center gap-2 mb-6 group">
               <div className="bg-white/90 p-2 rounded-sm group-hover:bg-white transition-smooth shadow-soft">
                 <img 
-                  src={logoImg} 
+                  src="/powerman/assets/img/powerman.png" 
                   alt="Powerman & Sitman Congo Logo" 
                   className="h-14 w-auto object-contain group-hover:scale-105 transition-smooth"
                 />
@@ -31,12 +31,6 @@ export const Footer = () => {
               <li><Link to="/partenaires" className="hover:text-primary transition-smooth">Partenaires</Link></li>
               <li><Link to="/offres" className="hover:text-primary transition-smooth">Offres d'Emploi</Link></li>
               <li><Link to="/contact" className="hover:text-primary transition-smooth">Contact</Link></li>
-              <li className="pt-4 mt-4 border-t border-white/5 opacity-50">
-                <Link to="/admin/login" className="hover:text-primary transition-smooth text-[10px] uppercase tracking-widest flex items-center gap-2">
-                  <span className="h-1 w-1 bg-current rounded-full" />
-                  Admin
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -66,6 +60,7 @@ export const Footer = () => {
 
         <div className="pt-8 border-t border-ink-foreground/10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-ink-foreground/50">
           <div>© {year} Powerman &amp; Sitman Congo. Tous droits réservés.</div>
+          <div>Développé par <a href="https://nesop-cg.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">NESOP</a></div>
           <div>Intérim · Suppléance Industrielle · Maintenance</div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import workerImg from "@/assets/team-worker.jpg";
+
 
 const values = [
   { n: "01", t: "Engagement", d: "L’engagement est au cœur de toutes nos actions. Associés et collaborateurs le prouvent à chaque instant dans leur capacité de décider et de mettre en place des actions nécessaires avec enthousiasme et dynamisme." },
@@ -24,12 +24,9 @@ export const About = () => {
             </h2>
             <div className="mt-8 relative aspect-[4/5] overflow-hidden rounded-sm shadow-elegant">
               <img
-                src={workerImg}
-                alt="Technicien sur site industriel"
-                width={1280}
-                height={1600}
-                loading="lazy"
-                className="h-full w-full object-cover"
+                src="/powerman/assets/img/role2.jpg"
+                alt="Expertise"
+                className="w-full h-full object-cover"
               />
               <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-ink/90 to-transparent">
                 <div className="text-ink-foreground font-display text-xl">« Nous gérons l'humain. »</div>
@@ -50,11 +47,15 @@ export const About = () => {
               </p>
             </div>
 
-            <div>
+            <div className="relative">
               <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground font-medium mb-8">
                 Nos valeurs
               </div>
-              <div className="grid sm:grid-cols-2 gap-px bg-border">
+              <div 
+                className="absolute inset-0 opacity-20 pointer-events-none" 
+                style={{ backgroundImage: 'url("/powerman/assets/img/valeurs.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }} 
+              />
+              <div className="relative z-10 grid sm:grid-cols-2 gap-8">
                 {values.map((v) => (
                   <div key={v.n} className="bg-background p-8 hover:bg-muted/50 transition-smooth group">
                     <div className="flex items-baseline gap-4 mb-4">

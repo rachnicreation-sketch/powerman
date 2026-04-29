@@ -6,11 +6,11 @@ import { partners as initialPartners, Partner } from "@/data/partners";
 import { initialSettings, SiteSettings } from "@/data/settings";
 
 const STORAGE_KEYS = {
-  JOBS: "powerman_jobs",
-  SERVICES: "powerman_services",
-  PARTNERS: "powerman_partners",
-  ANNOUNCEMENTS: "powerman_announcements",
-  SETTINGS: "powerman_settings",
+  JOBS: "powerman_jobs_v3",
+  SERVICES: "powerman_services_v3",
+  PARTNERS: "powerman_partners_v3",
+  ANNOUNCEMENTS: "powerman_announcements_v3",
+  SETTINGS: "powerman_settings_v3",
 };
 
 export const useAdminData = () => {

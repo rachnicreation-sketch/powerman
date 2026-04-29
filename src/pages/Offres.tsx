@@ -4,11 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Briefcase, MapPin, Calendar, Clock, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 import { useAdminData } from "@/hooks/useAdminData";
 
 const Offres = () => {
   const { jobs } = useAdminData();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredJobs = jobs.filter((job) => 
+    job.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    job.location.toLowerCase().includes(searchQuery.toLowerCase())
+  );
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -32,6 +39,8 @@ const Offres = () => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 placeholder="Rechercher un poste..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-12 h-14 bg-muted/30 border-border rounded-sm focus-visible:ring-primary"
               />
             </div>
@@ -41,7 +50,10 @@ const Offres = () => {
           </div>
 
           <div className="grid gap-4">
-            {jobs.map((job) => (
+            {filteredJobs.length === 0 ? (
+              <div className="text-center py-12 text-muted-foreground">Aucune offre ne correspond à votre recherche.</div>
+            ) : (
+              filteredJobs.map((job) => (
               <div
                 key={job.id}
                 className="group bg-card border border-border p-6 lg:p-8 rounded-sm hover:border-primary/50 hover:shadow-elegant transition-smooth flex flex-col lg:flex-row lg:items-center justify-between gap-6"
@@ -73,7 +85,7 @@ const Offres = () => {
                   </Link>
                 </Button>
               </div>
-            ))}
+            )))}
           </div>
 
           <div className="mt-20 p-8 lg:p-12 bg-ink text-ink-foreground rounded-sm relative overflow-hidden">
@@ -83,8 +95,8 @@ const Offres = () => {
                 <p className="text-ink-foreground/70 leading-relaxed mb-6">
                   Vous ne trouvez pas de poste correspondant à votre profil ? Envoyez-nous votre CV et nous vous contacterons dès qu'une opportunité se présentera.
                 </p>
-                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-12 shadow-orange">
-                  Déposer mon CV
+                <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-12 shadow-orange">
+                  <a href="mailto:info-contact@powerman-congo.com?subject=Candidature Spontanée">Déposer mon CV</a>
                 </Button>
               </div>
               <div className="hidden lg:flex justify-end">
