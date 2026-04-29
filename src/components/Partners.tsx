@@ -2,6 +2,12 @@ import { useAdminData } from "@/hooks/useAdminData";
 
 export const Partners = () => {
   const { partners: partnersData } = useAdminData();
+  
+  // Prepare a flattened list of partners repeated 10 times for a truly infinite feel
+  const repeatedPartners = [...Array(10)].flatMap((_, i) => 
+    partnersData.slice(0, 4).map(p => ({ ...p, uniqueId: `${p.id}-${i}` }))
+  );
+
   return (
     <section id="partenaires" className="py-24 lg:py-32 bg-muted/20 border-y border-border">
       <div className="container">
@@ -20,22 +26,18 @@ export const Partners = () => {
         </div>
 
         <div className="relative overflow-hidden min-h-[160px] flex items-center">
-          <div className="animate-marquee flex whitespace-nowrap gap-16 items-center">
-            {/* Repeat the logos 6 times to ensure it fills any screen size for a perfect seamless infinite loop */}
-            {[...Array(6)].map((_, i) => (
-              <div key={`group-${i}`} className="flex gap-16 items-center">
-                {partnersData.slice(0, 4).map((partner) => (
-                  <div
-                    key={`${partner.id}-${i}`}
-                    className="shrink-0 flex items-center justify-center px-12"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="h-20 lg:h-24 w-auto object-contain transition-all duration-500 hover:scale-110"
-                    />
-                  </div>
-                ))}
+          {/* Main marquee container */}
+          <div className="flex animate-marquee flex-nowrap items-center gap-20">
+            {repeatedPartners.map((partner) => (
+              <div
+                key={partner.uniqueId}
+                className="shrink-0 flex items-center justify-center px-10"
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="h-16 lg:h-20 w-auto object-contain transition-all duration-500 hover:scale-110"
+                />
               </div>
             ))}
           </div>

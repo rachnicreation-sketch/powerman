@@ -98,7 +98,7 @@
   .transition-smooth { transition: var(--transition-smooth); }
 
   .animate-marquee {
-    animation: marquee 20s linear infinite;
+    animation: marquee 60s linear infinite;
   }
   @keyframes marquee {
     from { transform: translateX(0); }
