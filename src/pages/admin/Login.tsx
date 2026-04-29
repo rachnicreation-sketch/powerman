@@ -13,7 +13,7 @@ const Login = () => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === "admin" && password === "admin") {
+    if (username === "adminpowerman" && password === "Pman@admin2026") {
       localStorage.setItem("powerman_admin_auth", "true");
       toast.success("Connexion réussie");
       navigate("/admin/dashboard");
