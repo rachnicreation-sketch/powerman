@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Plus, Trash2, Users, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Partner } from "@/data/partners";
+import FileUpload from "@/components/admin/FileUpload";
 
 const ManagePartners = () => {
   const { partners, addPartner, removePartner } = useAdminData();
@@ -73,11 +74,11 @@ const ManagePartners = () => {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">URL du Logo</label>
-                <Input 
-                  placeholder="/src/assets/partners/..." 
+                <FileUpload 
+                  label="Logo du Partenaire"
                   value={newPartner.logo}
-                  onChange={(e) => setNewPartner({...newPartner, logo: e.target.value})}
+                  onUploadComplete={(url) => setNewPartner({...newPartner, logo: url})}
+                  accept="image/*"
                 />
               </div>
               <div className="md:col-span-3 flex justify-end">

@@ -7,6 +7,7 @@ export interface Job {
   ref: string;
   description?: string;
   requirements?: string[];
+  pdfUrl?: string;
 }
 
 export const initialJobs: Job[] = [

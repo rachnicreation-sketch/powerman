@@ -9,6 +9,7 @@ import { Save, ImageIcon, LayoutGrid, FileText, Plus, Trash2 } from "lucide-reac
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { Service } from "@/data/services";
+import FileUpload from "@/components/admin/FileUpload";
 
 const ManageServices = () => {
   const { services, updateService, addService, removeService } = useAdminData();
@@ -167,18 +168,16 @@ const ManageServices = () => {
                           />
                         </div>
                         <div className="flex-1 space-y-4">
-                          <div className="space-y-2">
-                            <label className="text-xs text-muted-foreground font-bold uppercase">URL de l'image (Locale ou Distante)</label>
-                            <Input 
-                              value={editForm.img || ""}
-                              onChange={(e) => setEditForm({...editForm, img: e.target.value})}
-                              placeholder="/src/assets/..."
-                            />
-                          </div>
-                        <p className="text-xs text-muted-foreground italic">
-                          Tip: Pour utiliser une image locale, saisissez son chemin relatif. Pour une image externe, l'URL complète.
-                        </p>
-                      </div>
+                          <FileUpload 
+                            label="Fichier Image"
+                            value={editForm.img}
+                            onUploadComplete={(url) => setEditForm({...editForm, img: url})}
+                            accept="image/*"
+                          />
+                          <p className="text-xs text-muted-foreground italic">
+                            Tip: Vous pouvez aussi saisir une URL manuellement si besoin.
+                          </p>
+                        </div>
                     </div>
                   </div>
                 </div>

@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Plus, Trash2, MapPin, Briefcase, Calendar } from "lucide-react";
 import { toast } from "sonner";
 import { Job } from "@/data/jobs";
+import FileUpload from "@/components/admin/FileUpload";
 
 const ManageJobs = () => {
   const { jobs, addJob, removeJob } = useAdminData();
@@ -17,6 +18,7 @@ const ManageJobs = () => {
     location: "Pointe-Noire",
     type: "Plein temps",
     ref: "",
+    pdfUrl: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -33,11 +35,12 @@ const ManageJobs = () => {
       type: newJob.type || "Plein temps",
       date: new Date().toLocaleDateString(),
       ref: newJob.ref || "",
+      pdfUrl: newJob.pdfUrl,
     };
 
     addJob(jobToAdd);
     setIsAdding(false);
-    setNewJob({ title: "", location: "Pointe-Noire", type: "Plein temps", ref: "" });
+    setNewJob({ title: "", location: "Pointe-Noire", type: "Plein temps", ref: "", pdfUrl: "" });
     toast.success("Offre ajoutée avec succès");
   };
 
@@ -99,6 +102,14 @@ const ManageJobs = () => {
                   className="min-h-[120px]"
                   value={newJob.description}
                   onChange={(e) => setNewJob({...newJob, description: e.target.value})}
+                />
+              </div>
+              <div className="md:col-span-2 lg:col-span-4 space-y-2">
+                <FileUpload 
+                  label="Document PDF de l'offre (Optionnel)"
+                  value={newJob.pdfUrl}
+                  onUploadComplete={(url) => setNewJob({...newJob, pdfUrl: url})}
+                  accept="application/pdf"
                 />
               </div>
               <div className="md:col-span-2 lg:col-span-4 flex justify-end">

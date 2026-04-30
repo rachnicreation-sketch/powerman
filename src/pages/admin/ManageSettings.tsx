@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Save, ImageIcon, Globe, Type } from "lucide-react";
 import { toast } from "sonner";
+import FileUpload from "@/components/admin/FileUpload";
 
 const ManageSettings = () => {
   const { settings, updateSettings } = useAdminData();
@@ -62,16 +63,17 @@ const ManageSettings = () => {
                 <div className="aspect-video bg-muted rounded-sm overflow-hidden border border-border">
                   <img src={form.heroImage} alt="Hero Preview" className="w-full h-full object-cover" />
                 </div>
-                <div className="space-y-4">
-                  <Input 
-                    value={form.heroImage}
-                    onChange={(e) => setForm({...form, heroImage: e.target.value})}
-                    placeholder="/src/assets/hero-platform.jpg"
-                  />
-                  <p className="text-xs text-muted-foreground italic">
-                    Utilisez un chemin relatif vers un fichier local ou une URL distante.
-                  </p>
-                </div>
+                 <div className="space-y-4">
+                   <FileUpload 
+                     label="Changer l'image du Hero"
+                     value={form.heroImage}
+                     onUploadComplete={(url) => setForm({...form, heroImage: url})}
+                     accept="image/*"
+                   />
+                   <p className="text-xs text-muted-foreground italic">
+                     L'image sera utilisée en arrière-plan de la page d'accueil.
+                   </p>
+                 </div>
               </div>
             </div>
           </CardContent>

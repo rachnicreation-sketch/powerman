@@ -9,6 +9,7 @@ import { Plus, Trash2, Bell, CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { Announcement } from "@/data/announcements";
+import FileUpload from "@/components/admin/FileUpload";
 
 const ManageAnnouncements = () => {
   const { announcements, addAnnouncement, removeAnnouncement, toggleAnnouncement } = useAdminData();
@@ -85,11 +86,11 @@ const ManageAnnouncements = () => {
                   </select>
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-medium">Lien Image (Optionnel)</label>
-                  <Input 
-                    placeholder="URL de l'image (ex: /src/assets/news.jpg)" 
-                    value={newAnn.image || ""}
-                    onChange={(e) => setNewAnn({...newAnn, image: e.target.value})}
+                  <FileUpload 
+                    label="Image de l'annonce"
+                    value={newAnn.image}
+                    onUploadComplete={(url) => setNewAnn({...newAnn, image: url})}
+                    accept="image/*"
                   />
                 </div>
               </div>

@@ -79,11 +79,20 @@ const Offres = () => {
                     </div>
                   </div>
                 </div>
-                <Button asChild variant="outline" className="border-border hover:border-primary hover:text-primary rounded-sm h-12 px-6 group/btn">
-                  <Link to={`/offres/${job.id}`}>
-                    Détails de l'offre <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
-                </Button>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {job.pdfUrl && (
+                      <Button asChild variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10 rounded-sm h-12 px-6">
+                        <a href={job.pdfUrl} target="_blank" rel="noopener noreferrer">
+                          Consulter PDF
+                        </a>
+                      </Button>
+                    )}
+                    <Button asChild variant="outline" className="border-border hover:border-primary hover:text-primary rounded-sm h-12 px-6 group/btn">
+                      <Link to={`/offres/${job.id}`}>
+                        Détails de l'offre <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                      </Link>
+                    </Button>
+                  </div>
               </div>
             )))}
           </div>
